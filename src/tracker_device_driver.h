@@ -21,9 +21,8 @@ enum MyComponent {
   MyComponent_MAX
 };
 
-//-----------------------------------------------------------------------------
 // Purpose: Represents a single tracked device in the system.
-//-----------------------------------------------------------------------------
+
 class MyTrackerDeviceDriver : public vr::ITrackedDeviceServerDriver {
 public:
   MyTrackerDeviceDriver(unsigned int my_tracker_id);
@@ -45,7 +44,7 @@ public:
 
   // This was missing in your previous header, causing the "undeclared
   // identifier" error
-  void ReceiveLoop();
+  void UpdateRotation(float w, float x, float y, float z);
 
 private:
   unsigned int my_tracker_id_;
@@ -59,10 +58,7 @@ private:
   // Tracks if the driver has been Activated() by SteamVR
   std::atomic<bool> is_active_;
 
-  // --- Networking & Threading Members (These were missing!) ---
-  SOCKET udpSocket;
-  std::thread receiverThread;
-  std::atomic<bool> isRunning;
+  // --- Thread-safe Data ---
   vr::HmdQuaternion_t currentRotation;
   std::mutex dataMutex;
 };
