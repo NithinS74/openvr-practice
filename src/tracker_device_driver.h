@@ -11,8 +11,10 @@
 
 #include "openvr_driver.h"
 #include <atomic>
-#include <mutex> // Added for std::mutex
+#include <mutex>
 #include <thread>
+
+#include "tracking_solver.h"
 
 enum MyComponent {
   MyComponent_grip_click, // Fixed typo from previous steps
@@ -42,9 +44,8 @@ public:
   void MyRunFrame();
   void MyProcessEvent(const vr::VREvent_t &vrevent);
 
-  // This was missing in your previous header, causing the "undeclared
-  // identifier" error
-  void UpdateRotation(float w, float x, float y, float z);
+  void UpdatePose(const SolverPose &pose, bool connected);
+  void SetConnected(bool connected);
 
 private:
   unsigned int my_tracker_id_;
@@ -57,8 +58,11 @@ private:
 
   // Tracks if the driver has been Activated() by SteamVR
   std::atomic<bool> is_active_;
+  std::atomic<bool> is_connected_{false};
 
-  // --- Thread-safe Data ---
-  vr::HmdQuaternion_t currentRotation;
+  // Data is updated by the UDP receiver and read by SteamVR.
+  vr::HmdQuaternion_t current_rotation_{1.0, 0.0, 0.0, 0.0};
+  vr::HmdVector3_t current_position_{{0.0, 0.0, 0.0}};
+  bool pose_is_valid_ = false;
   std::mutex dataMutex;
 };

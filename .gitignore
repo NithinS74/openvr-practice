@@ -18,3 +18,21 @@ build/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #cmake-build-*
+
+# Visual Studio workspace and per-user files
+/.vs/
+*.vcxproj.user
+*.suo
+
+# Generated build and release output
+/out/
+/output/
+/x64/
+/Win32/
+/[Dd]ebug/
+/[Rr]elease/
+/releases/
+
+# Temporary files
+*.tmp
+*.swp

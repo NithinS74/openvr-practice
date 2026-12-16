@@ -1,0 +1,13 @@
+{
+  "wearer_height_m": 1.75,
+  "sensor_timeout_ms": 1500,
+  "stationary_accel_threshold": 0.25,
+  "stationary_window_ms": 150,
+  "roles": {
+    "0": "chest",
+    "1": "left_wrist",
+    "2": "right_wrist",
+    "3": "left_foot",
+    "4": "right_foot"
+  }
+}

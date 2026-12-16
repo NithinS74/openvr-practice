@@ -5,7 +5,11 @@ set(TARGET_NAME simpletrackers)
 set(DRIVER_NAME "driver_${TARGET_NAME}")
 project(${TARGET_NAME})
 
-    set(PLATFORM 64)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(PLATFORM 64)
 
 add_definitions(-D_WIN32)
 set(ARCH_TARGET win${PLATFORM})
@@ -43,6 +47,10 @@ add_library(${DRIVER_NAME} SHARED
         src/driverlog.h
         src/driverlog.cpp
         src/common.h
+        src/driver_config.h
+        src/driver_config.cpp
+        src/tracking_solver.h
+        src/tracking_solver.cpp
         src/vrmath.h
         src/vrmath.cpp
 )

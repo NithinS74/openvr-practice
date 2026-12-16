@@ -1,6 +1,6 @@
 {
   "jsonid": "input_profile",
-  "controller_type": "mytracker",
+  "controller_type": "vive_tracker",
   "input_bindingui_mode": "single_device",
   "tracker_types": {
     "TrackerRole_Waist": "{simpletrackers}/input/tracker/mytracker_waist_profile.json",

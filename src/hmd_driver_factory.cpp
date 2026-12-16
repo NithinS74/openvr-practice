@@ -25,6 +25,8 @@ HMD_DLL_EXPORT void *HmdDriverFactory(const char *pInterfaceName,
   // This is where we return our device provider, if the HmdDriverFactory call
   // asks for it.
   if (0 == strcmp(vr::IServerTrackedDeviceProvider_Version, pInterfaceName)) {
+    if (pReturnCode)
+      *pReturnCode = vr::VRInitError_None;
     return &device_provider;
   }
 

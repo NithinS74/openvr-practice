@@ -39,3 +39,10 @@ struct IMUPacket {
 };
 
 #pragma pack(pop)
+
+static_assert(sizeof(HandshakeReqPacket) == 10,
+              "HandshakeReqPacket wire size must remain 10 bytes");
+static_assert(sizeof(HandshakeAckPacket) == 2,
+              "HandshakeAckPacket wire size must remain 2 bytes");
+static_assert(sizeof(IMUPacket) == 30,
+              "IMUPacket wire size must remain 30 bytes");
